@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kraft Reels — 照片视频一键成片</title>
+<title>Kraft Reels — 照片视频一键出片</title>
 <style>
   :root {
     --ink: #2c2416;
@@ -82,8 +82,8 @@
 <div class="container">
 
   <div class="lang-switch">
-    <button class="active" onclick="setLang('zh')">中文</button>
-    <button onclick="setLang('en')">English</button>
+    <button id="btn-zh" onclick="setLang('zh')">中文</button>
+    <button id="btn-en" onclick="setLang('en')">English</button>
   </div>
 
   <div class="hero">
@@ -93,8 +93,8 @@
       <span lang="en">Kraft Reels</span>
     </h1>
     <p>
-      <span lang="zh">导入照片视频，选个模板，一键生成电影感短片</span>
-      <span lang="en">Import photos & videos, pick a template, generate cinematic shorts in one tap</span>
+      <span lang="zh">导入照片视频，选个模板，一键生成创意 Reel</span>
+      <span lang="en">Import photos & videos, pick a template, create stunning Reels in one tap</span>
     </p>
   </div>
 
@@ -124,8 +124,8 @@
   <div class="modes">
     <div class="mode">
       <div class="tag"><span lang="zh">Reel 模式</span><span lang="en">Reel Mode</span></div>
-      <h2><span lang="zh">照片 → 电影感短片</span><span lang="en">Photos → Cinematic Reels</span></h2>
-      <p><span lang="zh">选固定背景、叠加素材，智能抠图后按模板风格生成带入场动画和纸纹质感的电影感 Reel。支持自定义文字、拖拽排版、多比例画幅。</span><span lang="en">Set a background, add overlay assets, and let smart cutout + templates create cinematic Reels with animated entries and paper textures. Custom text, drag-to-place, multiple aspect ratios.</span></p>
+      <h2><span lang="zh">照片 → 创意 Reel</span><span lang="en">Photos → Creative Reels</span></h2>
+      <p><span lang="zh">选固定背景、叠加素材，智能抠图后按模板风格生成带入场动画和纸纹质感的创意 Reel。支持自定义文字、拖拽排版、多比例画幅。</span><span lang="en">Set a background, add overlay assets, and let smart cutout + templates create creative Reels with animated entries and paper textures. Custom text, drag-to-place, multiple aspect ratios.</span></p>
     </div>
     <div class="mode">
       <div class="tag"><span lang="zh">创意视频模式</span><span lang="en">Creative Video Mode</span></div>
@@ -152,12 +152,37 @@
 </div>
 
 <script>
-function setLang(lang) {
-  document.documentElement.className = lang === 'en' ? 'en' : '';
-  document.querySelectorAll('.lang-switch button').forEach(b => {
-    b.classList.toggle('active', (lang === 'en' ? b.textContent === 'English' : b.textContent === '中文'));
-  });
+function getLangFromURL() {
+  var p = new URLSearchParams(window.location.search);
+  var lang = p.get('lang');
+  if (lang === 'en' || lang === 'zh') return lang;
+  var path = window.location.pathname;
+  if (path.indexOf('/en/') !== -1) return 'en';
+  if (path.indexOf('/zh/') !== -1) return 'zh';
+  return '';
 }
+
+function setLang(lang, push) {
+  document.documentElement.className = lang === 'en' ? 'en' : '';
+  document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  if (push !== false) {
+    var url = new URL(window.location);
+    url.searchParams.set('lang', lang);
+    window.history.replaceState({}, '', url);
+  }
+}
+
+(function() {
+  var lang = getLangFromURL();
+  if (lang) {
+    setLang(lang, false);
+  } else {
+    var browserLang = (navigator.language || '').toLowerCase();
+    if (browserLang.startsWith('zh')) { setLang('zh', false); }
+    else if (browserLang.startsWith('en')) { setLang('en', false); }
+  }
+})();
 </script>
 </body>
 </html>

@@ -39,8 +39,8 @@
 <div class="container">
 
   <div class="lang-switch">
-    <button class="active" onclick="setLang('zh')">中文</button>
-    <button onclick="setLang('en')">English</button>
+    <button id="btn-zh" onclick="setLang('zh')">中文</button>
+    <button id="btn-en" onclick="setLang('en')">English</button>
   </div>
 
   <h1><span lang="zh">隐私政策</span><span lang="en">Privacy Policy</span></h1>
@@ -123,12 +123,37 @@
 
 </div>
 <script>
-function setLang(lang) {
-  document.documentElement.className = lang === 'en' ? 'en' : '';
-  document.querySelectorAll('.lang-switch button').forEach(b => {
-    b.classList.toggle('active', (lang === 'en' ? b.textContent === 'English' : b.textContent === '中文'));
-  });
+function getLangFromURL() {
+  var p = new URLSearchParams(window.location.search);
+  var lang = p.get('lang');
+  if (lang === 'en' || lang === 'zh') return lang;
+  var path = window.location.pathname;
+  if (path.indexOf('/en/') !== -1) return 'en';
+  if (path.indexOf('/zh/') !== -1) return 'zh';
+  return '';
 }
+
+function setLang(lang, push) {
+  document.documentElement.className = lang === 'en' ? 'en' : '';
+  document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  if (push !== false) {
+    var url = new URL(window.location);
+    url.searchParams.set('lang', lang);
+    window.history.replaceState({}, '', url);
+  }
+}
+
+(function() {
+  var lang = getLangFromURL();
+  if (lang) {
+    setLang(lang, false);
+  } else {
+    var browserLang = (navigator.language || '').toLowerCase();
+    if (browserLang.startsWith('zh')) { setLang('zh', false); }
+    else if (browserLang.startsWith('en')) { setLang('en', false); }
+  }
+})();
 </script>
 </body>
 </html>

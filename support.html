@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术支持 — Kraft Reels</title>
+<style>
+  :root {
+    --ink: #2c2416;
+    --paper: #faf7f0;
+    --muted: #9b8e7a;
+    --card: #f5efe4;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--paper); color: var(--ink); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .sub { color: var(--muted); margin-bottom: 36px; font-size: 15px; }
+  h2 { font-size: 18px; margin: 32px 0 10px; }
+  p, li { color: var(--muted); font-size: 15px; }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin-bottom: 6px; }
+  .card {
+    background: var(--card); border-radius: var(--radius); padding: 24px; margin: 16px 0;
+  }
+  a { color: var(--ink); }
+  .back { display: inline-block; margin-top: 40px; font-size: 14px; color: var(--muted); text-decoration: none; }
+  .back:hover { color: var(--ink); }
+
+  [lang="en"] { display: none; }
+  html.en [lang="en"] { display: unset; }
+  html.en [lang="zh"] { display: none; }
+  .lang-switch { text-align: right; margin-bottom: 12px; }
+  .lang-switch button {
+    background: none; border: 1px solid var(--card); padding: 6px 14px;
+    border-radius: 14px; cursor: pointer; font-size: 13px; color: var(--muted);
+  }
+  .lang-switch button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="lang-switch">
+    <button class="active" onclick="setLang('zh')">中文</button>
+    <button onclick="setLang('en')">English</button>
+  </div>
+
+  <h1><span lang="zh">技术支持</span><span lang="en">Support</span></h1>
+  <p class="sub"><span lang="zh">Kraft Reels 使用帮助与常见问题</span><span lang="en">Help &amp; FAQ for Kraft Reels</span></p>
+
+  <h2><span lang="zh">常见问题</span><span lang="en">Frequently Asked Questions</span></h2>
+
+  <div class="card">
+    <p style="font-weight:600;color:var(--ink);"><span lang="zh">Q: 支持哪些格式的素材？</span><span lang="en">Q: What formats are supported?</span></p>
+    <p style="margin-top:6px;"><span lang="zh">支持系统相册中的照片（JPEG、HEIC、PNG 等）、视频（MP4、MOV 等），以及 Live Photo。</span><span lang="en">Photos (JPEG, HEIC, PNG), videos (MP4, MOV), and Live Photos from your photo library are all supported.</span></p>
+  </div>
+
+  <div class="card">
+    <p style="font-weight:600;color:var(--ink);"><span lang="zh">Q: 为什么有些模板显示需要解锁？</span><span lang="en">Q: Why do some templates show a lock?</span></p>
+    <p style="margin-top:6px;"><span lang="zh">部分高级模板需要一次性买断解锁。解锁后可永久使用全部现有模板及后续更新的新模板，同时取消导出次数限制。</span><span lang="en">Premium templates require a one-time purchase. Once unlocked, you get permanent access to all current and future templates with unlimited exports.</span></p>
+  </div>
+
+  <div class="card">
+    <p style="font-weight:600;color:var(--ink);"><span lang="zh">Q: 视频导出需要多长时间？</span><span lang="en">Q: How long does video export take?</span></p>
+    <p style="margin-top:6px;"><span lang="zh">预览渲染（720p）通常几十秒内完成。高清导出（1080p）根据视频长度和特效复杂度，一般需要 1-3 分钟。</span><span lang="en">Preview rendering (720p) usually completes within a minute. HD export (1080p) depends on video length and effect complexity, typically 1-3 minutes.</span></p>
+  </div>
+
+  <div class="card">
+    <p style="font-weight:600;color:var(--ink);"><span lang="zh">Q: 创意视频模式怎么用？</span><span lang="en">Q: How do I use Creative Video mode?</span></p>
+    <p style="margin-top:6px;"><span lang="zh">导入一段运动视频，在时间轴上点击添加残影打点。选择动作分解、闪电拖尾或接力模式，调整参数后点击渲染预览即可。</span><span lang="en">Import a motion video, tap the timeline to add echo markers. Choose Action Decomposition, Speed Trail, or Relay mode, adjust settings, and tap Render Preview.</span></p>
+  </div>
+
+  <div class="card">
+    <p style="font-weight:600;color:var(--ink);"><span lang="zh">Q: 抠图效果不理想怎么办？</span><span lang="en">Q: What if the cutout isn't accurate?</span></p>
+    <p style="margin-top:6px;"><span lang="zh">可以在素材预览中开启「局部抠图」模式，拖拽框选需要保留的主体区域，AI 会基于你的选区重新计算抠图范围。</span><span lang="en">Enable "Local Cutout" in the asset preview, drag to select the subject area, and the AI will recompute the cutout based on your selection.</span></p>
+  </div>
+
+  <h2><span lang="zh">联系我们</span><span lang="en">Contact Us</span></h2>
+  <p>
+    <span lang="zh">如有其他问题或建议，欢迎发送邮件至：</span>
+    <span lang="en">For questions or feedback, email us at:</span>
+    <br>
+    <a href="mailto:support@kraftreels.app">support@kraftreels.app</a>
+  </p>
+
+  <a href="index.html" class="back">&larr; <span lang="zh">返回首页</span><span lang="en">Back to Home</span></a>
+
+</div>
+<script>
+function setLang(lang) {
+  document.documentElement.className = lang === 'en' ? 'en' : '';
+  document.querySelectorAll('.lang-switch button').forEach(b => {
+    b.classList.toggle('active', (lang === 'en' ? b.textContent === 'English' : b.textContent === '中文'));
+  });
+}
+</script>
+</body>
+</html>
